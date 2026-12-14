@@ -24,7 +24,7 @@ import {
 	SignInFailed,
 	startLogin,
 	verifyAccessToken,
-} from './oidc.ts'
+} from '@montymi/authkit/oidc'
 import {
 	hashToken,
 	newToken,
@@ -32,7 +32,7 @@ import {
 	sessionFor,
 	type SessionStore,
 	SESSION_TTL_S,
-} from './sessions.ts'
+} from '@montymi/authkit/sessions'
 
 export type Site = {
 	name: string
