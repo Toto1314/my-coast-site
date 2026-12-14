@@ -13,9 +13,9 @@ import committed from '../config/network.json'
 import site from '../config/site.json'
 import { networkConfig } from './config.ts'
 import type { Network } from './handlers.ts'
-import { type Auth, discover, remoteKeys } from './oidc.ts'
-import { PostgresSessions, type SessionStore } from './sessions.ts'
-import { ConfigError, readSignin } from './signin.ts'
+import { type Auth, discover, remoteKeys } from '@montymi/authkit/oidc'
+import { PostgresSessions, type SessionStore } from '@montymi/authkit/sessions'
+import { ConfigError, readSignin } from '@montymi/authkit/signin'
 
 const RETRY_S = 60
 

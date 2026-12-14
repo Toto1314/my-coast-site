@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { GitHubIcon, ForkIcon } from '@/components/ui/github-icons'
 import type { Snapshot } from '@/lib/github/snapshot'
-import { appIdFrom, slug } from '@/network/id'
+import { appIdFrom, slug } from '@montymi/authkit/id'
 type Status = { configured: boolean; connected: boolean; login: string | null }
 type Result = {
 	repository: string

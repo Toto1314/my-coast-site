@@ -9,7 +9,7 @@
 // The state secret is made here if missing and never printed. .env.local is Git-ignored and
 // private (mode 600). On a host (Railway, Vercel), set the same variables there.
 import { randomBytes } from 'node:crypto'
-import { APP_ID } from '../src/network/id.ts'
+import { APP_ID } from '@montymi/authkit/id'
 import { chmodSync, existsSync, readFileSync, writeFileSync } from 'node:fs'
 
 const usage =

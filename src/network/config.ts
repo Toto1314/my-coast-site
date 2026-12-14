@@ -19,8 +19,8 @@
  *                      Pinned to montymi's network key, Charon and the track's issuer (Styx or
  *                      Lethe); change them only for another network.
  */
-import { APP_ID } from './id.ts'
-import { CHARON_URL, LETHE_ISSUER, NETWORK_KEY, STYX_ISSUER } from './signin.ts'
+import { APP_ID } from '@montymi/authkit/id'
+import { CHARON_URL, LETHE_ISSUER, NETWORK_KEY, STYX_ISSUER } from '@montymi/authkit/signin'
 
 export type Track = 'owner' | 'member'
 
