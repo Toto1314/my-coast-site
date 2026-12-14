@@ -51,11 +51,15 @@ const person = (extra: Claims = {}) => ({
 /** A fake Styx token endpoint: checks PKCE, then answers with the next ID token. */
 function styx(idClaims: () => Claims) {
 	const verifiers = new Map<string, string>()
+	const seen = { tokenRequests: 0 }
 	return {
+		/** Token-endpoint requests so far: a sign-in turned away early makes none. */
+		seen,
 		expect(challenge: string) {
 			verifiers.set('code-1', challenge)
 		},
 		fetch: (async (_url: string, init: RequestInit) => {
+			seen.tokenRequests++
 			const form = new URLSearchParams(init.body as string)
 			assert.equal(form.get('client_id'), CLIENT)
 			if (form.get('grant_type') === 'authorization_code') {
@@ -207,8 +211,13 @@ test('no role, another organization, or a mismatched state: turned away, no sess
 		assert.equal(back.headers.get('location'), `/?signin=${kind}`)
 		assert.equal(t.store.rows.size, 0)
 	}
+	// A forged state, with everything else exactly right: the IdP would accept this code and its
+	// token carries our nonce. Only the state check can turn it away, before any code is exchanged.
 	const t = harness()
 	const s = await h.start(t.net, get('/api/auth/start'))
+	const to = new URL(s.headers.get('location')!)
+	t.idp.expect(to.searchParams.get('code_challenge')!)
+	t.nonce.value = to.searchParams.get('nonce')!
 	const back = await h.callback(
 		t.net,
 		get(
@@ -218,6 +227,7 @@ test('no role, another organization, or a mismatched state: turned away, no sess
 	)
 	assert.equal(back.headers.get('location'), '/?signin=failed')
 	assert.equal(t.store.rows.size, 0)
+	assert.equal(t.idp.seen.tokenRequests, 0, 'no code was exchanged')
 })
 
 test('a sign-out at Styx ends the session here, once', async () => {
